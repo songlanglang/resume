@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="宋恒达｜AI 技术负责人：教学 B 端 AI 应用全谱系（AI 助教/课堂工作台/教学数据平台）、Agent 工程化（35 万次调用）、研发流程自动化（46 亿 token/月）、三层 Grader 质量管控" name="description"/>
+<title>宋恒达 - AI技术负责人 · 教学B端AI应用与Agent工程化</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif+SC:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg-primary:#fafaf9; --bg-card:#fff; --bg-header:#18181b;
+  --text-primary:#18181b; --text-secondary:#3f3f46; --text-tertiary:#71717a; --text-inverse:#fff;
+  --accent:#d97706; --accent-hover:#b45309; --accent-light:#fef3c7; --accent-subtle:#fffbeb;
+  --border:#e4e4e7; --border-light:#f4f4f5;
+  --font-heading:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
+  --font-body:"Inter",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --shadow-card:0 1px 3px 0 rgba(0,0,0,.04),0 1px 2px -1px rgba(0,0,0,.04);
+  --radius:0.75rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);line-height:1.6;color:var(--text-primary);background:var(--bg-primary)}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent-hover)}
+ul{list-style:none}
+::selection{background:var(--accent);color:#fff}
+.container{max-width:820px;margin:0 auto;padding:2.25rem 1.5rem 3rem}
+
+/* Header */
+.header{background:var(--bg-header);color:var(--text-inverse);border-radius:1rem;padding:2.5rem 2.25rem 2rem;text-align:center;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.name{font-family:var(--font-heading);font-size:2.25rem;font-weight:300;letter-spacing:.08em;color:#fff}
+.title-label{display:inline-block;margin-top:.625rem;font-size:.9375rem;color:#fbbf24;letter-spacing:.05em}
+.contact-row{margin-top:1.125rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.375rem .625rem;font-size:.875rem;color:#d4d4d8}
+.contact-row a{color:#d4d4d8}
+.contact-row a:hover{color:#fbbf24}
+.contact-divider{color:rgba(255,255,255,.3)}
+.certs{margin-top:1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.cert-badge{font-size:.75rem;padding:.25rem .7rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#e4e4e7;background:rgba(255,255,255,.06)}
+.stats{margin-top:1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem}
+.stat-num{font-family:var(--font-heading);font-size:1.375rem;font-weight:500;color:#fbbf24}
+.stat-label{font-size:.75rem;color:#a1a1aa;margin-top:.125rem}
+.demo-links{margin-top:1.25rem;font-size:.8125rem;color:#a1a1aa}
+.demo-links a{color:#fbbf24;border-bottom:1px dashed rgba(251,191,36,.5);margin:0 .25rem}
+
+/* Mini-app QR card */
+.work-card{margin-top:1.25rem;display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:.75rem;padding:.75rem 1rem;text-align:left}
+.work-qr{width:84px;height:84px;border-radius:.5rem;background:#fff;flex:none;border:1px solid rgba(255,255,255,.2)}
+.work-info{min-width:0}
+.work-name{font-size:.9375rem;font-weight:600;color:#fbbf24}
+.work-type{font-size:.6875rem;font-weight:400;color:#d4d4d8;margin-left:.5rem;padding:.125rem .5rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;vertical-align:middle}
+.work-desc{font-size:.8125rem;color:#a1a1aa;margin-top:.25rem;line-height:1.5}
+.work-scan{font-size:.75rem;color:#d4d4d8;margin-top:.375rem;letter-spacing:.05em}
+
+
+/* Sections */
+.section{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:1.75rem 2rem;margin-top:1.5rem}
+h2{font-family:var(--font-heading);font-size:1.5rem;font-weight:400;letter-spacing:-.01em;padding-bottom:.75rem;border-bottom:2px solid var(--accent-light);margin-bottom:1.25rem}
+.section-emoji{margin-right:.375rem}
+h3{font-family:var(--font-heading);font-size:1.125rem;font-weight:500}
+.metric{color:var(--accent-hover);font-weight:600}
+.summary p{color:var(--text-secondary);font-size:.9375rem;margin-bottom:.875rem}
+.summary p:last-child{margin-bottom:0}
+
+/* Skills */
+.skill-item{padding:.875rem 0;border-bottom:1px solid var(--border-light)}
+.skill-item:last-child{border-bottom:none;padding-bottom:0}
+.skill-item:first-child{padding-top:0}
+.skill-domain{font-size:.9375rem;font-weight:600;color:var(--text-primary)}
+.skill-caps{font-size:.875rem;color:var(--text-tertiary);margin-top:.25rem}
+
+/* Work & Projects */
+.entry{padding:1.25rem 0;border-bottom:1px solid var(--border-light)}
+.entry:last-child{border-bottom:none;padding-bottom:0}
+.entry:first-child{padding-top:0}
+.entry-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}
+.entry-meta{font-size:.8125rem;color:var(--text-tertiary)}
+.entry-role{font-size:.875rem;color:var(--accent-hover);margin-top:.125rem;font-weight:500}
+.entry-desc{font-size:.875rem;color:var(--text-secondary);margin-top:.5rem}
+.entry ul{margin-top:.625rem}
+.entry li{font-size:.875rem;color:var(--text-secondary);padding-left:1.125rem;position:relative;margin-bottom:.4rem}
+.entry li::before{content:"•";position:absolute;left:.25rem;color:var(--accent)}
+.result-box{margin-top:.75rem;background:var(--accent-subtle);border:1px solid var(--accent-light);border-radius:.5rem;padding:.625rem .875rem;font-size:.875rem;color:var(--text-secondary)}
+.result-box strong{color:var(--accent-hover)}
+.tag{display:inline-block;font-size:.6875rem;padding:.125rem .5rem;border-radius:999px;background:var(--accent-light);color:var(--accent-hover);vertical-align:middle;margin-left:.375rem}
+
+/* Education & footer */
+.edu-extra{font-size:.875rem;color:var(--text-secondary);margin-top:.5rem}
+.footer{text-align:center;font-size:.8125rem;color:var(--text-tertiary);margin-top:2.25rem}
+
+@media(max-width:640px){
+  .container{padding:1rem .875rem 2rem}
+  .header{padding:1.75rem 1.25rem 1.5rem}
+  .section{padding:1.375rem 1.25rem}
+  .stats{grid-template-columns:repeat(2,1fr);gap:1rem .5rem}
+  .entry-head{flex-direction:column;gap:.125rem}
+}
+@page{size:A4;margin:9mm 11mm}
+@media print{
+  html{font-size:12px}
+  body{background:#fff;line-height:1.5}
+  .container{max-width:100%;padding:0}
+  .header{border-radius:.5rem;padding:1.125rem 1.25rem 1rem;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .name{font-size:1.875rem}
+  .contact-row{margin-top:.625rem}
+  .certs{margin-top:.625rem}
+  .stats{margin-top:.75rem;padding-top:.75rem}
+  .demo-links{margin-top:.625rem}
+  .work-card{margin-top:.75rem;padding:.5rem .75rem;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .work-qr{width:70px;height:70px}
+
+  .section{box-shadow:none;border:none;padding:.5rem 0 0;margin-top:.25rem}
+  h2{font-size:1.25rem;padding-bottom:.375rem;margin-bottom:.5rem;break-after:avoid}
+  h3{break-after:avoid}
+  .summary p{margin-bottom:.45rem}
+  .skill-item{padding:.4rem 0;break-inside:avoid}
+  .entry{padding:.5rem 0;break-inside:avoid}
+  .work .entry{break-inside:auto}
+  .entry li{margin-bottom:.25rem;break-inside:avoid}
+  .entry-head{break-after:avoid}
+  .entry-role{break-after:avoid}
+  .entry-desc{break-after:avoid}
+  .entry ul{margin-top:.375rem}
+  .entry-desc{margin-top:.25rem}
+  .result-box{margin-top:.5rem;padding:.45rem .75rem;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cert-badge,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .footer{margin-top:.75rem}
+  a{color:inherit}
+  .demo-links a,.contact-row a{color:#fbbf24}
+}
+</style>
+<meta content="noindex,nofollow" name="robots"/></head>
+<body>
+<main class="container">
+<header class="header">
+<h1 class="name">宋恒达</h1>
+<span class="title-label">AI 技术负责人 · 教学B端 AI 应用与 Agent 工程化 · 研发效能</span>
+<div class="contact-row">
+<span>📱 <a href="tel:18946713255">189 4671 3255</a></span>
+<span class="contact-divider">·</span>
+<span>✉️ <a href="mailto:songhd822@126.com">songhd822@126.com</a></span>
+<span class="contact-divider">·</span>
+<span>🎓 物联网工程 本科 · 长春大学</span><span class="contact-divider">·</span><span>👤 30 岁</span>
+</div>
+<div class="certs">
+<span class="cert-badge">PMP</span>
+<span class="cert-badge">神策 SACA 认证分析师</span>
+<span class="cert-badge">人人都是产品经理 · 专栏作家</span>
+<span class="cert-badge">PMTalk 产品讲师</span>
+<span class="cert-badge">飞书效率先锋</span>
+<span class="cert-badge">飞书 FDE 认证</span>
+</div>
+<div class="stats">
+<div><div class="stat-num">7 年</div><div class="stat-label">产研经验</div></div>
+<div><div class="stat-num">35 万+</div><div class="stat-label">Agent 调用</div></div>
+<div><div class="stat-num">46 亿+</div><div class="stat-label">近 30 天 AI 工具 token 消耗</div></div>
+<div><div class="stat-num">750 万+</div><div class="stat-label">AI 项目累计降本（元）</div></div>
+</div>
+<div class="demo-links">独立作品（妙搭平台开发 · 有真实用户）：<a href="https://xw3elgcbph.feishuapp.com/app/app_4jtef5d5esz37" rel="noopener" target="_blank">AI 培训师 · 课堂质检系统（32 分校 · 10 万+ 报告）</a>·<a href="https://xw3elgcbph.feishuapp.com/app/app_4jww6365hp3ew" rel="noopener" target="_blank">AI 销售对练系统（注册 206 人 · PV 5349）</a></div>
+<div class="work-card">
+<img alt="理科生背单词小程序二维码" class="work-qr" height="84" src="../../assets/wordapp-qr.jpg" width="84"/>
+<div class="work-info">
+<div class="work-name">理科生背单词<span class="work-type">微信小程序 · 独立开发</span></div>
+<div class="work-desc">从背单词遗忘痛点出发，AI Coding 独立开发并上线的个人 C 端产品</div>
+<div class="work-scan">扫码体验</div>
+</div>
+</div>
+</header>
+
+
+
+
+
+<section class="section summary"><h2><span class="section-emoji">📝</span>职业概述</h2><p>7 年教育产研经验、4 年 AI 应用落地，现任华图教育 AI 产品经理（+1 汇报 CTO），主导 6 个以上 AI 产品从 0 到 1。<strong>教学 B 端 AI 应用谱系完整</strong>：AI 助教类应用（申论批改，日活 3 万、累计 400 万次、成本较人工省 667 倍）、教师课堂工作台（AI 培训师，32 分校、10 万+ 份报告、人工对齐率 87%）、督学服务系统 0→1（班主任工作台同构）、教学数据与效能平台（用户画像+可视化数据大盘+算力成本看板）、线下教学终端（AI 批阅一体机，软硬一体七层系统架构、6 分校运营）。</p><p>AI Agent 工程化落地有规模化实战：Coze Workflow 编排 + RAG + 长短期记忆 + MCP 工具链，累计 <strong>35 万次</strong> Agent 调用。明确任务触发、工具调用、结果校验和人工审核节点——判断依据可解释、建议可编辑、Bad Case 可反馈；建立异常降级与人工接管机制，保障自动化流程稳定运行。</p><p>研发流程 AI 自动化是生产级重度使用者：近 30 天通过 CC Switch 统一路由 Claude Code / Codex / OpenCode / Doubao 多工具，真实消耗 <strong>46 亿+ token、18,000+ 次 API 请求</strong>（缓存命中率 95.5%）；以 Claude Code + 结构化 Spec 驱动「需求拆解 → 原型 → 文档 → 部署」，Codex 流水线按节点级拆分并设置异常拦截与质检门禁；以 vibe coding + 自创「2+1」攻坚队模式 <strong>15 天完成 MVP、30 天上线前后端全流程业务系统</strong>。</p><p>坚持「先建评测、再上模型」：三层自动化 Grader（静态分析/浏览器 Agent 测试/LLM-as-Judge）+ 真人双盲 + Golden Case 28 轮验证，F1≥0.9；落地 GEPA 遗传帕累托框架实现提示词自进化（RSI），F1 从 0.78 提升至 0.95。用数据衡量改造成效：搭建「项目×日期×模型」成本看板跟踪自动化率、交付成本与人均产出，AI 项目累计降本 750 万元。</p></section><section class="section"><h2><span class="section-emoji">🎯</span>核心技能</h2><div class="skill-item"><div class="skill-domain">教学 B 端 AI 应用</div><p class="skill-caps">AI 助教类（申论批改：日活 3 万/累计 400 万次/省 667 倍成本）；教师课堂工作台（AI 培训师：32 分校/10 万+ 报告/对齐率 87%）；督学服务系统 0→1（班主任工作台同构）；教学数据与效能平台（数据大盘+成本看板）；AI 批阅一体机（软硬一体，扫描→识别→批改→打印全链路）。</p></div><div class="skill-item"><div class="skill-domain">AI Agent 工程化落地</div><p class="skill-caps">Coze Workflow 编排+RAG+长短期记忆+MCP 工具链；35 万次 Agent 调用规模化；任务触发/工具调用/结果校验/人工审核节点明确；判断依据可解释+建议可编辑+Bad Case 可反馈；异常降级+人工接管+回滚机制；Agent 可观测指标体系。</p></div><div class="skill-item"><div class="skill-domain">研发流程自动化</div><p class="skill-caps">Claude Code + 结构化 Spec 驱动（需求拆解→原型→文档→部署）；Codex / OpenCode 多工具流水线（节点级拆分+异常拦截+质检门禁）；CC Switch 多模型路由（GLM-5.2 / DeepSeek-V4-Pro / Doubao / Qwen）；近 30 天 46 亿+ token、18,000+ 请求；「2+1」攻坚队产研协作模式创立与推广；15 天 MVP / 30 天前后端全流程交付。</p></div><div class="skill-item"><div class="skill-domain">质量与安全管控</div><p class="skill-caps">三层自动化 Grader + 真人双盲评测；Golden Case → 28 轮验证 → 验证级闭环；F1≥0.9；Bad Case 四类根因归因（理解/检索/记忆/决策）；GEPA 遗传帕累托框架（RSI 提示词自进化，F1 0.78→0.95）；按场景制定验收标准与放行条件。</p></div><div class="skill-item"><div class="skill-domain">数据衡量与带队推广</div><p class="skill-caps">「项目×日期×模型」成本看板；自动化率/交付成本/人均产出指标跟踪；750 万降本复盘；成熟流程推广至 32 分校；产品人员招募培养；公司内部 AI 培训主讲；PMP 项目管理。</p></div></section><section class="section"><h2><span class="section-emoji">🚀</span>AI 项目经历</h2><div class="entry"><div class="entry-head"><h3>AI 培训师（课堂质量质检）· 教学 B 端工作台与极速交付</h3></div><p class="entry-desc">华图教育 · vibe coding 独立交付。自研课堂录音 AI 质检系统：飞书录音采集 → 语音转写 → LLM 六维分析 → 报告自动分发——教师课堂工作台的完整同构实证。</p><ul>
+<li><strong>教学 B 端工作台</strong>：定义内容精准度、教学逻辑力、节奏流畅度、互动引导力、情绪感染力、职业规范度六维质检指标，把「课讲得好不好」转化为可量化、可对比的结构化评估</li>
+<li><strong>研发交付速度</strong>：vibe coding +「2+1」攻坚队模式，<strong>15 天完成 MVP 闭环、30 天上线前后端全流程业务系统</strong>，单节点需求一天内响应上线（报告页面重构仅 1 天）</li>
+<li><strong>业务梳理与推广</strong>：与教学、教务团队共建指标；8 位老师试点 → 32 分校全量推广；对比商业产品麦盟 169 条结果+功能矩阵评估，建立成本模型支撑自建 vs 采购决策</li>
+</ul><div class="result-box">
+<strong>成果</strong>：全国 <strong>32 个分校</strong>铺开使用，累计 <strong>10 万+ 份课堂报告</strong>，人工打标对齐率 <strong>87%</strong>（超 80% 目标）
+</div></div><div class="entry"><div class="entry-head"><h3>AI 主观题批改（申论）· AI 助教与教学终端</h3></div><p class="entry-desc">华图教育 · 从 0 到 1 主导。成人备考场景的 AI 助教类应用，并延伸出线下教学终端。</p><ul>
+<li><strong>AI 助教</strong>：大模型 + RAG 实现批改个性化并抑制幻觉；真人双盲评测（多名真实老师盲评人工 vs AI）确保能力对齐人工</li>
+<li><strong>教学终端架构决策</strong>：AI 批阅一体机（通用复合机 + Windows 上位机 + 云端 AI），七层系统架构、多模态 LLM + 目标检测 + OCR 三引擎协同、Kafka 削峰 + 单 leader 状态机 + 断点续作，单份准入四队列流水线，链路成功率 <strong>98.69%</strong>，评分一致率 <strong>72.2%</strong>，6 分校运营、累计批阅 1,120 人次</li>
+<li><strong>模型选型与评测</strong>：搭建评测平台，从质量/性能/成本/合规四维度评估豆包、千问、文心等模型，确立「豆包主力 + 千问兜底」策略</li>
+</ul><div class="result-box">
+<strong>成果</strong>：华图在线 APP 申论批改模块日活 <strong>3 万人次</strong>，上线 14 个月累计批改近 <strong>400 万次</strong>，成本较人工批改节省 <strong>667 倍</strong>
+</div></div><div class="entry"><div class="entry-head"><h3>微信公众号写手 · Agent 工程化与研发流程自动化</h3></div><p class="entry-desc">个人项目 · 2026 年 10 月。Hermes Agent + Codex 全流程流水线——Agent 嵌入流程并稳定运行的直接实证。</p><ul>
+<li><strong>全流程自动化</strong>：选题 → 文案 → 生成 → 去 AI 味 → 质检 → 发布按节点级拆分；每节点独立 prompt 与异常拦截策略，跨环节任务自动流转</li>
+<li><strong>结果校验与人工审核</strong>：质检节点作为放行门禁；失败自动重试+人工兜底</li>
+<li><strong>持续迭代</strong>：已输出 2 个爆款内容，流水线可规模化复制</li>
+</ul><div class="result-box">
+<strong>成果</strong>：2 个爆款内容；AI 工作流在真实产品上的完整闭环
+</div></div><div class="entry"><div class="entry-head"><h3>AI 销售质检 · 质量管控与数据衡量</h3></div><p class="entry-desc">华图教育 · 全生命周期负责。全靠人力的会话质检转为 AI 规模化生产——质量与数据衡量体系的完整实证。</p><ul>
+<li><strong>质量管控</strong>：三层 Grader 按场景制定验收标准/放行条件；Golden Case → 28 轮验证 → 验证级；F1≥0.9（缺陷逃逸率管控）；GEPA 提示词自进化 F1 0.78→0.95</li>
+<li><strong>数据衡量</strong>：「项目×日期×模型」成本看板跟踪自动化率与人均产出；切换 DeepSeek-V4-flash 多渠道后日均成本 <strong>-27.8%</strong>，单次质检 <strong>0.027 元</strong></li>
+<li><strong>异常处理</strong>：Bad Case 四类根因归因 → 分别驱动 Prompt/RAG/Memory/策略规则迭代</li>
+</ul><div class="result-box">
+<strong>成果</strong>：累计 <strong>1.04 亿次</strong>会话质检（成功率 99.5%），F1≥0.9，节省 <strong>749 万元</strong>
+</div></div><div class="entry"><div class="entry-head"><h3>AI 销售教练 · Agent 编排与业务转化</h3></div><p class="entry-desc">华图教育 · Agent 方案设计与落地。</p><ul>
+<li><strong>Agent 编排</strong>：Coze Workflow + RAG 动态生成模拟客户；长期记忆+短期记忆双路设计；结果校验与过程指标可观测</li>
+<li><strong>业务转化</strong>：销售能力模型与销冠话术库构建，跟进时效可量化</li>
+</ul><div class="result-box">
+<strong>成果</strong>：累计 <strong>35 万次</strong>模拟对练，新人上手时间 <strong>-52%</strong>、培训成本 <strong>-66%</strong>，首单成交率 <strong>+38%</strong>
+</div></div></section><section class="section work"><h2><span class="section-emoji">💼</span>工作经历</h2><div class="entry"><div class="entry-head"><h3>华图教育 · AI 产品经理</h3></div><p class="entry-desc"><strong>2021.08 – 至今 · 教育科技</strong></p><p class="entry-desc">四段岗位演进（B 端 → C 端 → 数据产品 → AI），现负责公司 AI 项目规划与应用落地，+1 汇报 CTO。</p><ul>
+<li><strong>教学 B 端与 AI 应用</strong>：主导教研方向 AI 应用全生命周期——需求评估、评测数据集建立、模型选型、架构方案、上线迭代；AI 培训师、申论批改、批阅一体机三大教学 B 端产品落地</li>
+<li><strong>B 端系统</strong>：主导 <strong>1.8 亿订单量级</strong>商品订单系统重构（响应速度提升 4 倍、崩溃率月均 3 次→0）；完成 CRM 联动企微生态、督学服务系统 0→1</li>
+<li><strong>数据产品</strong>：搭建用户画像与业务可视化数据大盘；与算法团队合作调优高意向用户模型，前端成交转化率由 0.9% 提升至 <strong>12%</strong></li>
+<li><strong>团队与推广</strong>：产品人员甄选招募与培养；「2+1」攻坚队产研协作模式创立与推广；公司内部 AI 培训主讲</li>
+</ul></div><div class="entry"><div class="entry-head"><h3>北京爱学习博乐教育科技有限公司 · 产品经理</h3></div><p class="entry-desc"><strong>2019.02 – 2021.08 · K12 教育 SaaS</strong></p><ul>
+<li><strong>教学平台产研</strong>：搭建双师大班 + 在线小班直播系统，累计服务 <strong>184 万+</strong> 学员、赋能 <strong>8,000+</strong> 机构线上化，为机构校长、主讲/辅导老师、学生、家长五类用户体验负责</li>
+<li><strong>数据驱动迭代</strong>：主导爱学习 APP 产品架构 2.0 升级，3 个月内作业提交率从 30% 提升至 <strong>65%</strong>；重构用户激励体系，金币消耗人次环比增长 <strong>521%</strong></li>
+</ul></div></section><section class="section"><h2><span class="section-emoji">🎓</span>教育背景</h2><div class="entry"><div class="entry-head"><h3>长春大学 · 物联网工程 · 本科（统招）</h3></div><p class="entry-desc"><strong>2015 – 2019</strong></p><p class="entry-desc">第十三届「博创杯」全国大学生嵌入式设计大赛<strong>特等奖</strong> · 计算机软件著作权 1 项 · 实用新型专利 1 项 · CET-4 · 全国计算机等级考试二级</p></div></section><footer class="footer">© 2026 宋恒达 · AI 产品经理 · 在线版本：<a href="https://songlanglang.github.io/resume/jd/lihua-h6k9/">songlanglang.github.io/resume/jd/lihua-h6k9/</a></footer>
+</main>
+</body>
+</html>
